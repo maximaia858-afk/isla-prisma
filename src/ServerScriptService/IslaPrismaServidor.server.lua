@@ -401,7 +401,8 @@ local function jugar(s,now)
     local root=actual(s)
     if not root or s.viaje or s.salida then return end
     local pos=root.Position
-    if pos.Y< -19 or math.abs(pos.X)>2790 or math.abs(pos.Z)>2790 or (s.zona==9 and pos.Y<116) then
+    -- Al salir por el portal ya no estamos sobre el Cielo aunque s.zona aún valga 9.
+    if pos.Y< -19 or math.abs(pos.X)>2790 or math.abs(pos.Z)>2790 or (pos.Y<116 and pos.Y>5 and math.abs(pos.X-centros[9].X)<380 and math.abs(pos.Z-centros[9].Z)<300 and s.zona==9) then
         borrar(s)
         task.spawn(viajar,s,Vector3.new(0,12,38),"Rescate")
         return

@@ -18,3 +18,7 @@
 - [ ] Empezar por el aro este y seguir los ocho. Completar y fallar una pesca en el muelle oeste, acertar una diana y reclamar la diaria.
 - [ ] Probar dos clientes y después cuatro. Medir memoria, FPS y tiempo de carga al teletransportarse con calidad gráfica baja, teléfono real y PC de 8 GB. Comprobar menú y controles en vertical y horizontal.
 - [ ] En una copia de desarrollo aislada con API habilitada, guardar, cerrar, entrar de nuevo y verificar monedas, progreso y consumibles. No usar datos de producción para la prueba.
+
+### Regresión en el portal del Cielo
+
+La prueba de integración reprodujo una pérdida de carga al volver de Cielo Fragmentado. Se seguía usando la zona anterior durante un ciclo. El rescate por altura ahora comprueba además las coordenadas horizontales. Se ejecutaron los scripts del servidor en un entorno simulado con los mapas reales, dos avatares de inicio y un perfil avanzado. Se recorren las diez rutas con carga, puentes comprobados por geometría, compras, rechazos por distancia y recompensas únicas. No hay motor de físicas, red, entrada táctil ni DataStore real en esta prueba.
