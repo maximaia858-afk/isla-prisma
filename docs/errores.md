@@ -18,3 +18,9 @@
 - [ ] Empezar por el aro este y seguir los ocho. Completar y fallar una pesca en el muelle oeste, acertar una diana y reclamar la diaria.
 - [ ] Probar dos clientes y después cuatro. Medir memoria, FPS y tiempo de carga al teletransportarse con calidad gráfica baja, teléfono real y PC de 8 GB. Comprobar menú y controles en vertical y horizontal.
 - [ ] En una copia de desarrollo aislada con API habilitada, guardar, cerrar, entrar de nuevo y verificar monedas, progreso y consumibles. No usar datos de producción para la prueba.
+
+## 0.5 · Pruebas adicionales
+
+- [ ] Saltar los ocho discos seguidos con una ranura libre. Probar el último directamente y confirmar que no paga. Verificar la recompensa por isla y día.
+- [ ] Enfriamiento de ayuda, efecto del escudo, iluminación, salto, imán y punto de llegada del atajo. Verificar la racha al cambiar de día UTC y las metas tras el lunes UTC.
+- [ ] Titular del rango, crédito por huida con carga, barro al hundirse una plataforma y control sobre hielo. Subir por las grúas, cruzar la tirolina y reclamar el mirador solo una vez.
