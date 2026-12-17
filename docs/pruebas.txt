@@ -1,0 +1,35 @@
+Compiled 2 KLOC into 118 KB bytecode (read 0.00s, parse 0.00s, compile 0.00s)
+Estimación velocidad 1 · 119.2 s
+Estimación Bosque · 146.3 s
+94	comprobaciones de reglas correctas
+Semanal, orden de saltos y tiempo mínimo correctos
+Vínculo, recorrido, pago semanal y eventos correctos
+Isla-Prisma-v0.4.rbxlx 6911248 bytes, 10033 instancias
+v0.4 · 10033 instancias, 9701 piezas, 7 scripts idénticos, 30 tramos continuos
+Extensión entre cristales [4319.0, 4379.0] · materiales 24
+Piezas por zona [1685, 1013, 966, 776, 504, 532, 620, 941, 763, 1069, 531]
+rbx-dom OK 4 10033 <Color3(0.4509804, 0.77254903, 0.5137255)> <CFrame(0, 6.05, 0, 0, -1, 0, 1, 0, -0, 0, 0, 1)>
+Partida 0.4 · dos avatares, carga, dos entregas, cofre, accesos, pesca temprana y desconexión OK
+Diez rutas de ida, carga, portal de vuelta y entrega OK
+Montaje del HUD simulado y cambios de zona OK
+Isla-Prisma-v0.5.rbxlx 7120066 bytes, 10344 instancias
+v0.5 · 10344 instancias, 9991 piezas, 8 scripts idénticos, 30 tramos continuos
+Extensión entre cristales [4319.0, 4379.0] · materiales 24
+Piezas por zona [1805, 1030, 983, 793, 521, 549, 637, 958, 780, 1086, 548]
+rbx-dom OK 5 10344 <Color3(0.4509804, 0.77254903, 0.5137255)> <CFrame(0, 6.05, 0, 0, -1, 0, 1, 0, -0, 0, 0, 1)>
+Partida 0.5 · dos avatares, carga, dos entregas, cofre, accesos, pesca temprana y desconexión OK
+Diez rutas de ida, carga, portal de vuelta y entrega OK
+Compras, herramientas, último salto sin ruta y ruta válida OK
+Montaje del HUD simulado y cambios de zona OK
+Isla-Prisma-v0.6.rbxlx 8008597 bytes, 11579 instancias
+v0.6 · 11579 instancias, 11224 piezas, 10 scripts idénticos, 30 tramos continuos
+Extensión entre cristales [4319.0, 4379.0] · materiales 24
+Piezas por zona [1925, 1140, 1087, 911, 625, 661, 747, 1068, 890, 1196, 673]
+rbx-dom OK 6 11579 <Color3(0.4509804, 0.77254903, 0.5137255)> <CFrame(0, 6.05, 0, 0, -1, 0, 1, 0, -0, 0, 0, 1)>
+Partida 0.6 · dos avatares, carga, dos entregas, cofre, accesos, pesca temprana y desconexión OK
+Diez rutas de ida, carga, portal de vuelta y entrega OK
+Compras, herramientas, último salto sin ruta y ruta válida OK
+Adornos, casa, vínculo roto, reintento y victoria conjunta OK
+Montaje del HUD simulado y cambios de zona OK
+Carrera de isla, control de orden y tabla de tiempos OK
+Pistas WAV 19

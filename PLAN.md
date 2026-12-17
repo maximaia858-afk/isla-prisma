@@ -32,3 +32,13 @@ En los primeros diez segundos, descubrir la gema ante el templo y cargarla. En l
 ## Evidencia exigida
 
 XML, referents, coincidencia byte a byte, compilador Luau, pruebas de lógica, geometría y rutas, bitácora de fallos y lista manual de Studio. Las pruebas locales no sustituyen F9, dos clientes reales, controles táctiles ni guardado publicado. Entregar también las ramas en un paquete Git si el remoto no tiene una sesión autorizada.
+
+## Resultado de construcción y decisiones
+
+El destino de las ramas de prueba es el repositorio privado maximaia858-afk/isla-prisma. Su rama principal conserva el commit inicial. El código fuente de la entrega está en las ramas de trabajo. La versión 0.6 reúne las fases anteriores. El registro de comprobaciones está en docs/pruebas.txt.
+
+El mapa usa una extensión de 4 319 por 4 379 studs entre los cristales más alejados, además del mar. Los portales evitan viajes de varios minutos por cada entrega. Se desbloquean al alcanzar 0, 6, 17, 33, 55, 83, 117, 157, 204 y 258 entregas. Cada punto de restauración pertenece al jugador, de modo que puede recuperar el mundo en sesiones distintas. La ruta de vuelta de cada isla termina en el templo. Las plazas, los aros y las zonas de riesgo tienen iluminación y ambientación propias.
+
+Se eligieron recorridos guiados, un refugio por jugador, intercambio confirmado de tintes y un jefe para parejas. El ranking de amigos está limitado a quienes coinciden en servidor. Los rangos son distintivos sobre el avatar. La versión publicada requiere recursos propios de audio autorizados. No se implementan compras en Robux en este ciclo.
+
+El criterio de promoción sigue pendiente. Registrar capturas, tiempos y errores de Studio en las incidencias, volver a probar y solo entonces considerar la integración.
