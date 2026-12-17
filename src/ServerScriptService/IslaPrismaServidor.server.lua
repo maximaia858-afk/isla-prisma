@@ -116,7 +116,7 @@ local function borrar(s)
 end
 local function cargar(s,i,r,model)
     local root=actual(s)
-    if not root or s.viaje or #s.carga>=s.d.capacidad or s.d.entregas<Z[i].meta then return false end
+    if not root or s.viaje or s.enlace or #s.carga>=s.d.capacidad or s.d.entregas<Z[i].meta then return false end
     local valor=Z[i].valor*R.mult[r]
     local col=Color3.fromHex(R.colores[r])
     local clone=model:Clone()
@@ -401,6 +401,11 @@ local function jugar(s,now)
     local root=actual(s)
     if not root or s.viaje or s.salida then return end
     local pos=root.Position
+    if s.refugio and s.p:GetAttribute("EnCasa") and pos.Y<254 then
+        s.p:SetAttribute("EnCasa",false)
+        task.spawn(viajar,s,Vector3.new(0,12,38),"Rescate")
+        return
+    end
     if pos.Y< -19 or math.abs(pos.X)>2790 or math.abs(pos.Z)>2790 or (s.zona==9 and pos.Y<116) then
         borrar(s)
         task.spawn(viajar,s,Vector3.new(0,12,38),"Rescate")

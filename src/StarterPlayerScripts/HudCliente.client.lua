@@ -10,6 +10,7 @@ local R=require(Rep:WaitForChild("Reglas"))
 local play=require(script.Parent:WaitForChild("Sonido"))
 local version=Rep:WaitForChild("Version").Value
 local fx=Rep:WaitForChild("Prisma")
+if version>=6 then require(script.Parent:WaitForChild("Vida")).iniciar() end
 local C=Color3.fromHex
 local V=Vector3.new
 local function get(k,x) local v=me:GetAttribute(k) if v==nil then return x end return v end
@@ -92,6 +93,8 @@ local function target(zone,deliveries,cant,coins)
         return V(118*math.cos(a),10,118*math.sin(a)),"Cruza el aro "..n.." de 8"
     end
     if get("Enlace",false) then return punto(10)+V(0,0,44),"Juntos hasta el sello dorado" end
+    if get("EnCasa",false) then return punto(0),"Decora tu refugio · salida al sur" end
+    if zone==10 and cant==0 then return punto(10)+V(0,3,-36),"Jefe semanal · un jugador en cada círculo" end
     if zone<0 then return punto(0),"Mar abierto · rescate automático" end
     if zone==0 then
         if cant>0 then return punto(0),"Sube las escaleras y entrega tu carga" end
@@ -274,7 +277,7 @@ Run.RenderStepped:Connect(function(dt)
         money.Text="●  "..wallet.Value
         carga.Text="◆  "..cant.."/"..get("Capacidad",1)..(if cant>0 then "   +"..get("Valor",0) else "   Mochila")
         speed.Text="Vel. "..get("Ritmo",16)..(if get("Escudo",false) then "  ◇" else "")
-        title.Text=(if i==-1 then "Mar Prisma" else Z[i].nombre).."   ·   Madre "..math.floor(get("Progreso",0)*100).."%"
+        title.Text=(if get("EnCasa",false) then "Refugio" elseif i==-1 then "Mar Prisma" else Z[i].nombre).."   ·   Madre "..math.floor(get("Progreso",0)*100).."%"
         fill.Size=UDim2.fromScale(math.max(.003,get("Progreso",0)),1)
         event.Text=if get("Peligro",false) then "¡CENTINELA!  ·  CORRE" else Rep:GetAttribute("Evento") or ""
         if board.Visible then diario(count.Value) end

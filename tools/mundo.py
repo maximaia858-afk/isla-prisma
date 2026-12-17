@@ -517,7 +517,7 @@ item(rep,'RemoteEvent','Prisma')
 for svc,p in [('ReplicatedStorage',rep),('ServerScriptService',server),('StarterPlayerScripts',starter)]:
     for src in sorted((ROOT/'src'/svc).glob('*.lua')):
         n=src.name.split('.')[0]
-        if V<{'Expediciones':5,'Eclipse':6}.get(n,4):continue
+        if V<{'Expediciones':5,'Eclipse':6,'Vida':6}.get(n,4):continue
         module(p,'Script' if '.server.' in src.name else 'LocalScript' if '.client.' in src.name else 'ModuleScript',n,src.read_text(encoding='utf8'))
 out=OUT/f'Isla-Prisma-v0.{V}.rbxlx'
 ET.ElementTree(root).write(out,encoding='utf-8',xml_declaration=False)

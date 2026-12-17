@@ -25,7 +25,7 @@ assert prop(w,'StreamingTargetRadius').text=='360'
 atlas=one(w,'IslaPrisma')
 zones=[one(atlas,'Z'+str(i)) for i in range(11)]
 hub=zones[0]
-scripts={f.name.split('.')[0]:f for f in (r/'src').glob('*/*.lua') if v>={'Expediciones':5,'Eclipse':6}.get(f.name.split('.')[0],4)}
+scripts={f.name.split('.')[0]:f for f in (r/'src').glob('*/*.lua') if v>={'Expediciones':5,'Eclipse':6,'Vida':6}.get(f.name.split('.')[0],4)}
 saved=[e for e in items if prop(e,'Source') is not None]
 assert sorted(name(e) for e in saved)==sorted(scripts)
 for obj in saved:
