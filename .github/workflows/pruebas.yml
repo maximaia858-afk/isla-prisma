@@ -1,0 +1,29 @@
+name: Isla Prisma
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Luau 0.750 y lector 0.11.2 con sumas verificadas
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP"
+          curl --retry 3 -fsSL https://github.com/luau-lang/luau/releases/download/0.750/luau-ubuntu.zip -o luau.zip
+          curl --retry 3 -fsSL https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip -o lune.zip
+          echo '4590dfc8af7dfcec163ab8a0947a5f90dbdca7bb5e12e2cb169dbe8f6e878cab  luau.zip' | sha256sum -c
+          echo '319d7ffaca3a0c18ce3bea918f05a9c4d92baec66b9dde4b497d528bdead6b7e  lune.zip' | sha256sum -c
+          unzip -q luau.zip -d bin
+          unzip -q lune.zip -d bin
+          chmod +x bin/*
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Compilar, simular y verificar los lugares
+        run: bash tools/probar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Isla-Prisma-Studio
+          path: build/
+          if-no-files-found: error
