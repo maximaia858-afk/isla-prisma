@@ -63,7 +63,7 @@ for t,k,v in [('bool','StreamingEnabled',True),('int','StreamingMinRadius',64),(
     prop(world,t,k,v)
 cam=item(world,'Camera','Camera')
 prop(world,'Ref','CurrentCamera',cam.get('referent'))
-prop(cam,'CoordinateFrame','CFrame',[0,25,69]+rot(-9))
+prop(cam,'CoordinateFrame','CFrame',[0,25,79]+rot(-9))
 prop(cam,'CoordinateFrame','Focus',[0,15,0]+rot())
 prop(cam,'token','CameraType',5)
 prop(cam,'float','FieldOfView',66)
@@ -112,11 +112,17 @@ def ring(n,x,y,z,r,t,c,m='Neon',count=20,start=0,end=2*pi,parent=None):
 def gem(n,x,y,z,s,c,parent=None):
     # Cuatro sectores triangulares dobles, con un núcleo y filos de distinta luz.
     g=item(zone if parent is None else parent,'Model',n)
+    if n=='Madre':
+        for j in range(4):
+            a=j*pi/2
+            for k in (1,-1):
+                line('Engarce',(x,y+k*1.48*s,z),(x+.91*s*cos(a),y,z+.91*s*sin(a)),.22,gold,'Metal',parent=g)
     for i in range(4):
         for k in (1,-1):
-            part('Faceta',x,y+k*.65*s,z,1.54*s,1.3*s,.78*s,c,'Glass' if i%2 else 'Neon',
+            a=i*pi/2
+            part('Faceta',x-s*.455*sin(a),y+k*.74*s,z-s*.455*cos(a),.65*s,1.48*s,.91*s,c,'Glass' if i%2 else 'Neon',
                  r=(0,i*90,0 if k==1 else 180),tr=.12 if i%2 else .04,parent=g,cls='WedgePart')
-    part('Corazón',x,y,z,s*.94,s*1.7,s*.94,c,'Neon',r=(0,45,0),shine=min(28,s*4.8),parent=g)
+    part('Corazón',x,y,z,s*.82,s*.82,s*.82,c,'Neon',r=(0,45,45),shine=min(28,s*4.8),parent=g)
     return g
 def roc(x,y,z,s,c='6a7089',m='Rock'):
     ball('Risco',x,y,z,s,1.1*s,.78*s,c,m,r=(U(-18,18),U(0,360),U(-25,25)))
@@ -156,7 +162,7 @@ def path(a,b,k,w=6):
     for i in range(k):
         u=(i+.5)/k
         x,z=[v*(1-u)+q*u for v,q in zip(a,b)]
-        disc('Huella',x+U(-.4,.4),.04+i%3*.025,z,w*U(.8,1.1),.18,rng.choice([ivory,'ecbd99','f7d69f']),'Cobblestone')
+        disc('Huella',x+U(-.4,.4),.04+i%3*.025+U(-.009,.009),z,w*U(.8,1.1),.18,rng.choice([ivory,'ecbd99','f7d69f']),'Cobblestone')
 def gate(x,z,i):
     c=ZONES[i][6] if i else cyan
     disc('Umbral',x,.18,z,12,.44,ink,'Slate',solid=True)
@@ -272,7 +278,7 @@ def hub():
     for j in range(1,11):
         x=((-1 if j%2==1 else 1)*(16+(j-1)//2*17))
         gate(x,63+(j-1)//2*5,j)
-        path((0,48),(x,61+(j-1)//2*5),max(3,abs(x)//6))
+        path((x,49),(x,59+(j-1)//2*5),2+(j-1)//2,4)
     path((0,50),(0,173),24)
     bridge(166,402)
     for x,n in [(-56,'Misiones'),(56,'Ranking')]:
