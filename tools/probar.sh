@@ -14,3 +14,4 @@ for ((v=4; v<=version; v++)); do
         lune run tests/partida.luau "$v"
     fi
 done
+if [[ -e tools/audio.py ]]; then python3 tools/audio.py; fi
