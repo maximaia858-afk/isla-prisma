@@ -44,8 +44,44 @@ local function flutter(p,cf,t)
         w.CFrame=cf*CFrame.new(.39*side,0,0)*CFrame.Angles(0,0,side*math.sin(t*9)*.72)*CFrame.new(.62*side,0,0)
     end
 end
+local function vehiculo(modo)
+    local m=Instance.new("Model")
+    m.Name=modo
+    local function pieza(pos,size,col,mat,shape)
+        local p=parte(m,modo,Color3.fromHex(col),size,shape or Enum.PartType.Block)
+        p.CFrame=CFrame.new(pos)
+        p.Material=mat
+        return p
+    end
+    local v=Vector3.new
+    local madera=Enum.Material.WoodPlanks
+    local metal=Enum.Material.Metal
+    local tela=Enum.Material.Fabric
+    if modo=="Bote" then
+        m.PrimaryPart=pieza(v(0,0,0),v(7,1.3,13),"9e583c",madera)
+        for _,x in {-3.4,3.4} do pieza(v(x,1,0),v(.4,1.8,13),"773937",madera) end
+        pieza(v(0,5,4),v(.45,11,.45),"e4bd77",madera)
+        pieza(v(-2,7,4),v(4,5,.2),"ffe692",tela)
+    elseif modo=="Globo" then
+        m.PrimaryPart=pieza(v(0,0,0),v(6,.63,6),"a96f35",madera)
+        for _,x in {-2.7,2.7} do
+            for _,z in {-2.7,2.7} do pieza(v(x,7,z),v(.19,14,.19),"b37331",madera) end
+        end
+        pieza(v(0,18,0),v(15,19,15),"f27086",tela,Enum.PartType.Ball)
+        pieza(v(0,18,0),v(15.3,5,15.3),"ffc675",tela,Enum.PartType.Ball)
+    elseif modo=="Tirolina" then
+        m.PrimaryPart=pieza(v(0,0,0),v(4,.3,.3),"bd8035",metal)
+        pieza(v(0,1,0),v(.25,2,.25),"50627c",metal)
+    else
+        local p=pieza(v(0,0,0),v(4,4,4),"ffbf4e",Enum.Material.Neon,Enum.PartType.Ball)
+        p.Transparency=.65
+        m.PrimaryPart=p
+    end
+    m.Parent=workspace
+    return m
+end
 function V.iniciar()
-    local pets,life,rain={},{},{}
+    local pets,life,rain,rides={},{},{},{}
     local nextCheck=0
     for j=1,16 do
         local p=parte(workspace,"Lluvia",Color3.fromHSV(j/16,.63,1),Vector3.new(.24,.64,.24),Enum.PartType.Block)
@@ -57,6 +93,16 @@ function V.iniciar()
         if not root then return end
         local now=os.clock()
         local zone=me:GetAttribute("Zona") or 0
+        for pl,m in rides do
+            local h=pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")
+            if not h or not pl.Parent or pl:GetAttribute("Vehiculo")~=m.Name then
+                m:Destroy()
+                rides[pl]=nil
+            else
+                local y=if m.Name=="Tirolina" then 2.5 elseif m.Name=="Cañón" then 0 else -3
+                m:PivotTo(h.CFrame*CFrame.new(0,y,0))
+            end
+        end
         if now>=nextCheck then
             nextCheck=now+.42
             for pl,p in pets do
@@ -68,6 +114,8 @@ function V.iniciar()
             end
             for _,pl in Players:GetPlayers() do
                 local r=pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")
+                local modo=pl:GetAttribute("Vehiculo")
+                if modo and modo~="Rescate" and not rides[pl] and r then rides[pl]=vehiculo(modo) end
                 local c=pl:GetAttribute("Mascota")
                 if c and r and not pets[pl] and (r.Position-root.Position).Magnitude<87 then pets[pl]=mini(c) end
             end

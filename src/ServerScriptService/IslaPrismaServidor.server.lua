@@ -145,6 +145,7 @@ local function viajar(s,dest,modo,seg)
     local root=actual(s)
     if not root or s.viaje or s.enlace then return end
     s.viaje=true
+    s.p:SetAttribute("Vehiculo",modo)
     s.carrera=nil
     s.pez=nil
     s.p:SetAttribute("Carrera",nil)
@@ -173,6 +174,7 @@ local function viajar(s,dest,modo,seg)
     if root.Parent then root.Anchored=false end
     s.immune=os.clock()+2.5
     s.viaje=false
+    s.p:SetAttribute("Vehiculo",nil)
     if not ok then aviso(s,"Vuelve a intentar el viaje") end
 end
 local function comprar(s,n)
@@ -244,7 +246,13 @@ local function carrera(s,now)
         s.carrera=nil s.p:SetAttribute("Carrera",nil) aviso(s,"Se acabó el tiempo") return
     end
     if c.n==9 then return end
-    local p=aros[c.n]
+    if s.zona~=c.isla then
+        s.carrera=nil
+        s.p:SetAttribute("Carrera",nil)
+        return
+    end
+    local p=if c.isla==0 then aros[c.n] else zonas[c.isla].folder:FindFirstChild("Circuito"..c.n)
+    if not p then return end
     if not cerca(s,p.Position,7) or now-c.anterior<1.6 then return end
     c.anterior=now
     c.n+=1
@@ -255,7 +263,7 @@ local function carrera(s,now)
     if ms<14500 then return end
     if s.d.record==0 or ms<s.d.record then s.d.record=ms end
     s.d.mision.anillos+=1
-    premio(s,85,string.format("Circuito · %.2f s",ms/1000))
+    premio(s,85+10*c.isla,string.format("Circuito · %.2f s",ms/1000))
 end
 local function interaccion(z,p)
     local n=p.Name
@@ -273,13 +281,13 @@ local function interaccion(z,p)
     elseif n=="Pesca" then
         texto(p,"Pesca · pulsa dos veces",4,55)
         prompt(p,"Muelle","Pescar",12,function(s) pesca(s,p) end)
-    elseif n:match("^Aro%d") then
-        aros[id]=p
+    elseif n:match("^Aro%d") or n:match("^Circuito%d") then
+        if z.i==0 then aros[id]=p end
         texto(p,"Aro "..id,8,59)
         if id==1 then
             prompt(p,"8 aros · 80 s","Correr",7,function(s)
-                if not espera(s,"carrera",20) then return end
-                s.carrera={inicio=os.clock(),anterior=os.clock(),n=2}
+                if s.enlace or s.d.entregas<Z[z.i].meta or not espera(s,"carrera",20) then return end
+                s.carrera={isla=z.i,inicio=os.clock(),anterior=os.clock(),n=2}
                 s.p:SetAttribute("Carrera",2)
                 aviso(s,"Pasa por el aro 2")
             end)
@@ -390,7 +398,7 @@ local function efectos(s,z,pos,now)
             root.AssemblyLinearVelocity=Vector3.new(0,94,17)
         elseif n=="Lava" and math.abs(a.X)<3 and math.abs(a.Z)<9.5 and math.abs(a.Y)<4 then
             h.Health=0 return
-        elseif n=="Géiser" and now%6<1.2 and (pos-p.Position).Magnitude<6 then
+        elseif n=="Géiser" and workspace:GetServerTimeNow()%6<1.2 and (pos-p.Position).Magnitude<6 then
             root.AssemblyLinearVelocity=Vector3.new(0,76,0)
         elseif n=="Tobogán" and math.abs(a.X)<3.4 and math.abs(a.Z)<3.4 and math.abs(a.Y)<3.9 then
             root.AssemblyLinearVelocity=Vector3.new(0,-19,39)
@@ -430,7 +438,8 @@ local function jugar(s,now)
     s.mar=nil
     local z=zonas[i]
     z.activa=true
-    if i==0 then entregar(s) carrera(s,now) end
+    if i==0 then entregar(s) end
+    if s.carrera then carrera(s,now) end
     if s.d.entregas<Z[i].meta then return end
     efectos(s,z,pos,now)
     if not s.enlace then
@@ -564,6 +573,16 @@ local function tabla()
     table.sort(lines,function(a,b) return a.d.entregas>b.d.entregas end)
     local l={"RESCATES  ·  SERVIDOR"}
     for i=1,math.min(#lines,5) do table.insert(l,i.."   "..lines[i].p.DisplayName.."   "..lines[i].d.entregas) end
+    local tiempos={}
+    for _,s in lines do
+        if s.d.record>0 then table.insert(tiempos,{t=s.d.record,n=s.p.DisplayName}) end
+    end
+    table.sort(tiempos,function(a,b) return a.t<b.t end)
+    local lista={"CIRCUITOS · MEJORES VUELTAS"}
+    for i=1,math.min(5,#tiempos) do
+        table.insert(lista,string.format("%d    %s    %.2f s",i,tiempos[i].n,tiempos[i].t/1000))
+    end
+    Rep:SetAttribute("Tiempos",table.concat(lista,"\n"))
     local best=math.huge
     for _,s in lines do if s.d.record>0 then best=math.min(best,s.d.record) end end
     if best<math.huge then table.insert(l,string.format("Circuito · %.2f s",best/1000)) end

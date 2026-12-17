@@ -65,7 +65,7 @@ board.AnchorPoint=Vector2.new(.5,.5)
 local scale4=make("UIScale",board,{Scale=1})
 local tab=1
 local page=label(board,15,52,388,269,15,"f5f8ff","")
-local tabs={"Diario","Islas","Tiempos"}
+local tabs={"Diario","Islas","Marcas"}
 if version>=6 then table.insert(tabs,"Álbum") end
 local function close() board.Visible=false end
 for i,name in tabs do
@@ -90,7 +90,8 @@ local function target(zone,deliveries,cant,coins)
     if get("Carrera",nil) then
         local n=get("Carrera",2)
         local a=(n-1)*math.pi/4
-        return V(118*math.cos(a),10,118*math.sin(a)),"Cruza el aro "..n.." de 8"
+        local radio=if zone<=0 then 118 else 112
+        return punto(math.max(zone,0))+V(radio*math.cos(a),4,radio*math.sin(a)),"Cruza el aro "..n.." de 8"
     end
     if get("Enlace",false) then return punto(10)+V(0,0,44),"Juntos hasta el sello dorado" end
     if get("EnCasa",false) then return punto(0),"Decora tu refugio · salida al sur" end
@@ -126,7 +127,7 @@ local function diario(entregas)
                 z.valor.."  /  "..math.min(100,5*get("Luz"..i,0)).."% de vida" else z.meta.." entregas"))
         end
     elseif tab==3 then
-        list={Rep:GetAttribute("Ranking") or "",get("Amigos",""),Rep:GetAttribute("Global") or ""}
+        list={Rep:GetAttribute("Tiempos") or "",get("Amigos",""),Rep:GetAttribute("Global") or ""}
     else
         local datos=get("Coleccion","")
         table.insert(list,"COMÚN    ·    ORO    ·    ÉPICO    ·    LEYENDA")
@@ -306,6 +307,14 @@ Run.RenderStepped:Connect(function(dt)
                 local mis=folder:FindFirstChild("Misiones")
                 if mis then rotulo(mis,"DIARIA   ·   150\n"..get("Diaria","").."\n"..get("Semanal","")) end
             end
+            if i==4 then
+                for _,node in folder:GetChildren() do
+                    if node.Name=="Géiser" or node.Name=="Magma" then
+                        local fire=node:FindFirstChildOfClass("Fire") or make("Fire",node,{Size=10,Heat=14})
+                        fire.Enabled=node.Name=="Magma" or workspace:GetServerTimeNow()%6<1.65
+                    end
+                end
+            end
             for j=0,11 do
                 local name=if j==0 then "Madre" elseif j==10 then "Secreto" elseif j==11 then "Eclipse" else "Gema"..j
                 local m=folder:FindFirstChild(name)
@@ -322,6 +331,10 @@ Run.RenderStepped:Connect(function(dt)
                         if not bases[m] then bases[m]=m:GetPivot() end
                         brillos(cor)
                         table.insert(gemas,m)
+                        if i==5 and j<=9 and (cor.Position-pos).Magnitude<12 and not m:GetAttribute("Cantó") then
+                            play("Recoger")
+                            m:SetAttribute("Cantó",true)
+                        end
                         if m:GetAttribute("Rareza")==4 then
                             for _,p in m:GetChildren() do if p:IsA("BasePart") then p.Color=Color3.fromHSV((now*.2+p.Position.Y*.07)%1,.72,1) end end
                         end

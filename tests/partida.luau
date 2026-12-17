@@ -41,6 +41,7 @@ r.implementMethod("Player","RequestStreamAroundAsync",function() end)
 r.implementMethod("DataModel","BindToClose",function() end)
 local clock=100
 local jobs={}
+r.implementMethod("Workspace","GetServerTimeNow",function() return clock end)
 local function step(co,...)
     local ok,delay=coroutine.resume(co,...)
     if not ok then error(debug.traceback(co,tostring(delay))) end
@@ -62,7 +63,7 @@ local task={wait=coroutine.yield,spawn=function(f,...) step(coroutine.create(f),
 local cache={}
 local function ejecutar(script)
     local env={game=place,workspace=ws,script=script,task=task,os={clock=function() return clock end,time=os.time,date=os.date},
-        Instance=I,Enum=r.Enum,Color3=r.Color3,Vector3=V,UDim2=r.UDim2,Vector2=r.Vector2,CFrame=C,NumberRange=r.NumberRange,
+        UDim=r.UDim,Instance=I,Enum=r.Enum,Color3=r.Color3,Vector3=V,UDim2=r.UDim2,Vector2=r.Vector2,CFrame=C,NumberRange=r.NumberRange,
         NumberSequence=r.NumberSequence,ColorSequence=r.ColorSequence,require=function(mod)
             if not cache[mod.Name] then cache[mod.Name]=ejecutar(mod) end
             return cache[mod.Name]
@@ -81,6 +82,8 @@ local function nuevo(id)
     model.Parent=ws
     local h=I.new("Humanoid")
     h.Health=100
+    h.MoveDirection=V.zero
+    h.FloorMaterial=r.Enum.Material.Grass
     h.Parent=model
     local root=I.new("Part")
     root.Name="HumanoidRootPart"
@@ -239,4 +242,45 @@ if tonumber(ver)>=6 then
     assert(ally.leaderstats.Monedas.Value==dinero+8000,"recompensa cooperativa")
     assert(not veterano:GetAttribute("Enlace"))
     print("Adornos, casa, vínculo roto, reintento y victoria conjunta OK")
+end
+-- Montaje de interfaz en un cliente simulado.
+service.LocalPlayer=p
+local pg=I.new("PlayerGui")
+pg.Name="PlayerGui"
+pg.Parent=p
+r.implementProperty("GuiButton","Activated",function(i) return signal(i,"Activated") end)
+r.implementProperty("Instance","DescendantAdded",function(i) return signal(i,"DescendantAdded") end)
+r.implementProperty("RemoteEvent","OnClientEvent",function(i) return signal(i,"OnClientEvent") end)
+r.implementProperty("RunService","RenderStepped",function(i) return signal(i,"RenderStepped") end)
+r.implementProperty("RunService","Heartbeat",function(i) return signal(i,"Heartbeat") end)
+r.implementMethod("RunService","IsStudio",function() return false end)
+r.implementMethod("Instance","GetPropertyChangedSignal",function(i,k) return signal(i,k) end)
+local oldI=I
+I={new=function(n)
+    local a=oldI.new(n)
+    if n=="ScreenGui" then a.AbsoluteSize=r.Vector2.new(800,600) end
+    return a
+end}
+local client=place.StarterPlayer.StarterPlayerScripts.HudCliente
+task.spawn(ejecutar,client)
+for _,zone in {0,1,9,10,-1} do
+    p:SetAttribute("Zona",zone)
+    clock+=1
+    place:GetService("RunService").RenderStepped:Fire(.1)
+    place:GetService("RunService").Heartbeat:Fire(.1)
+end
+print("Montaje del HUD simulado y cambios de zona OK")
+if tonumber(ver)>=6 then
+    local isla=map.Z2
+    ir(isla.Circuito1.Position)
+    pulsar(isla.Circuito1,veterano)
+    assert(veterano:GetAttribute("Carrera")==2)
+    for i=2,8 do
+        avanzar(1.9)
+        ir(isla["Circuito"..i].Position)
+    end
+    assert(not veterano:GetAttribute("Carrera"))
+    avanzar(4)
+    assert(string.find(place.ReplicatedStorage:GetAttribute("Tiempos"),veterano.DisplayName,1,true))
+    print("Carrera de isla, control de orden y tabla de tiempos OK")
 end

@@ -347,6 +347,19 @@ def island(i):
     for x,n in [(180,'Salida'),(304,'Regreso')]:
         part(n,x,1,0,12,2,10,wood,'WoodPlanks',solid=True)
         disc('Mástil',x,7,-4,1.25,16,wood,'Wood')
+        if V>=6 and i in (3,5,10):
+            q=1 if x<200 else -1
+            for k in (-1,1):
+                part('Rueda',x,3,3+2*k,1,4.5,4.5,wood,'Wood',2,(0,90,0))
+            part('Cañón',x,5,3,9,3.8,3.8,ink,'Metal',2,(0,0,39*q))
+            part('Boca',x+q*3.5,7.84,3,1.2,4.4,4.4,gold,'Metal',2,(0,0,39*q))
+        if V>=6 and i in (1,7):
+            part('Barquilla',x,1.4,9,13,2.2,6,wood,'WoodPlanks')
+            disc('Palo mayor',x,7.5,9,.56,13,wood,'Wood')
+            part('Vela',x+2.7,9,9,.35,8,5,ivory,'Fabric',r=(0,90,0),cls='WedgePart')
+        if V>=6 and i in (6,9):
+            ball('Aeróstato',x,22,6,12,17,12,pink,'Fabric')
+            for k in (-1,1):line('Cuerda',(x+k*2,1,6),(x+k*4,17,6),.3,gold)
     line('Cable',(180,14,-4),(304,14,-4),.24,ink,'Metal')
     if i in (1,2,3,5,7):
         ball('Laguna',-110,.07,45,64,.61,47,'2bbfc4' if i!=7 else '276264','Glass',tr=.18)
@@ -448,6 +461,23 @@ def island(i):
         for j in range(27):
             a=j*pi*2/27
             ball('Nube',236*cos(a),-4,236*sin(a),83,11,72,'fffaff','Snow',solid=True)
+    if V>=6:
+        for j in range(8):
+            a=j*pi/4
+            x,z=112*cos(a),112*sin(a)
+            ring('Anillo de ruta',x,4,z,4.2,.46,accent,'Neon',10)
+            part('Circuito%d'%(j+1),x,3,z,1,1,1,accent,tr=1)
+        for x in (-40,40):
+            for k in range(8):
+                a=pi*k/4
+                ball('Brote',x+cos(a)*2,.92,56+sin(a)*2,1.35,1.72,1.4,accent,'Grass')
+        if i==3:
+            for k in range(6):
+                ball('Espejismo',47+11*k,2+k*.44,64,29,1.45,16,'65e8ff','Glass',tr=.55)
+        if i==8:
+            for k in (-1,1):
+                for j in range(3):
+                    part('Chatarra',k*(51+4*j),3,62,4,8,5,ink,'Metal',r=(0,25*j,k*32))
     if i==10:
         for j in range(12):
             a=j*pi/11
@@ -455,6 +485,11 @@ def island(i):
         gem('Eclipse',0,22,-61,12,'ff3692')
         ring('Anomalía',0,22,-66,24,.91,'ba62ff','Neon',32)
         if V>=6:
+            for q in (-1,1):
+                ball('Guardia del eclipse',q*27,16,-61,16,22,17,ink,'Slate')
+                for k in range(3):
+                    part('Garra',q*(21+k*5),11,-52,3.8,18,6,'a961e3','Basalt',r=(0,0,q*13),cls='WedgePart')
+                part('Ojo del eclipse',q*5,24,-49,7,1.3,1,'fff9b0','Neon',r=(0,0,q*15))
             for j in (-1,1):disc('Vínculo',j*6,.64,-36,9,1.36,accent,'Neon',solid=True)
             disc('SelloFinal',0,.36,44,17,.76,gold,'Neon',solid=True)
 def marine():
