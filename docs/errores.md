@@ -24,3 +24,7 @@
 - [ ] Saltar los ocho discos seguidos con una ranura libre. Probar el último directamente y confirmar que no paga. Verificar la recompensa por isla y día.
 - [ ] Enfriamiento de ayuda, efecto del escudo, iluminación, salto, imán y punto de llegada del atajo. Verificar la racha al cambiar de día UTC y las metas tras el lunes UTC.
 - [ ] Titular del rango, crédito por huida con carga, barro al hundirse una plataforma y control sobre hielo. Subir por las grúas, cruzar la tirolina y reclamar el mirador solo una vez.
+
+### Regresión en el portal del Cielo
+
+La prueba de integración reprodujo una pérdida de carga al volver de Cielo Fragmentado. Se seguía usando la zona anterior durante un ciclo. El rescate por altura ahora comprueba además las coordenadas horizontales. Se ejecutaron los scripts del servidor en un entorno simulado con los mapas reales, dos avatares de inicio y un perfil avanzado. Se recorren las diez rutas con carga, puentes comprobados por geometría, compras, rechazos por distancia y recompensas únicas. No hay motor de físicas, red, entrada táctil ni DataStore real en esta prueba.

@@ -9,5 +9,8 @@ if [[ -e tests/fases.luau ]]; then luau tests/fases.luau; fi
 for ((v=4; v<=version; v++)); do
     python3 tools/mundo.py "$v"
     python3 tests/lugar.py "$v"
-    if command -v lune >/dev/null; then lune run tests/lector.luau "$v"; fi
+    if command -v lune >/dev/null; then
+        lune run tests/lector.luau "$v"
+        lune run tests/partida.luau "$v"
+    fi
 done
