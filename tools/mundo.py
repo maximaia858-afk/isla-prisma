@@ -120,9 +120,9 @@ def gem(n,x,y,z,s,c,parent=None):
     for i in range(4):
         for k in (1,-1):
             a=i*pi/2
-            part('Faceta',x-s*.455*sin(a),y+k*.74*s,z-s*.455*cos(a),.65*s,1.48*s,.91*s,c,'Glass' if i%2 else 'Neon',
+            part('Faceta',x-s*.455*sin(a),y+k*.74*s,z-s*.455*cos(a),.24*s,1.48*s,.91*s,c,'Glass' if i%2 else 'Neon',
                  r=(0,i*90,0 if k==1 else 180),tr=.12 if i%2 else .04,parent=g,cls='WedgePart')
-    part('Corazón',x,y,z,s*.82,s*.82,s*.82,c,'Neon',r=(0,45,45),shine=min(28,s*4.8),parent=g)
+    part('Corazón',x,y,z,s*.93,s*.93,s*.93,c,'Neon',r=(0,45,45),shine=min(28,s*4.8),parent=g)
     return g
 def roc(x,y,z,s,c='6a7089',m='Rock'):
     ball('Risco',x,y,z,s,1.1*s,.78*s,c,m,r=(U(-18,18),U(0,360),U(-25,25)))
@@ -235,6 +235,12 @@ def stall(x,z,c,n):
     part(n,x,3.66,z+2.65,6,.65,.64,c,'Neon')
     for j in [-4.5,4.5]:part('Caja',x+j,4.2,z,1.95,2,2.5,gold,'Wood')
 def hub():
+    for x in (-77,77):
+        for k in range(5):
+            part('Cascada',x+4*k,16,-104,4,34,4,['6cdfea','45c0e9','b2ffff'][k%3],'Glass',tr=.35)
+            ball('Espuma',x+4*k,2,-103,10,5,10,ivory,'Glass')
+            roc(x+4*k,9,-124,38)
+
     # Atrio con incrustaciones de lapislázuli, aguja central y anillos orbitales.
     disc('Plaza',0,.05,0,103,.24,'d0a182','Cobblestone',solid=True)
     for j,(r,c) in enumerate([(83,teal),(81,ivory),(69,gold),(67,'ecc494'),(58,ink),(57,ivory)]):
@@ -351,6 +357,7 @@ def island(i):
             disc('Salto%d'%(j+1),x,1.48*j+.65,z,6.55,1.4,accent if j%2==0 else ivory,'Neon' if j%2==0 else 'Marble',solid=True)
         gem('Premio',125,14.82,40+3*sin(7),1.65,'b987ff')
     if i==1:
+        path((0,95),(0,200),17)
         for j,(h,d,c) in enumerate([(10,23,ivory),(9,20,pink),(9,17,ivory),(8,15,pink),(3,21,ink),(7,13,'fff09c'),(2,17,teal),(3,11,ink)]):
             y=sum([10,9,9,8,3,7,2,3][:j])
             disc('Faro',-46,y+h/2,-89,d,h,c,'Neon' if j==5 else 'Brick',shine=36 if j==5 else 0)
@@ -360,7 +367,7 @@ def island(i):
             for s in (-1,1):
                 ball('Pinza',x+s*1.77,1.3,z+1,1.17,1,1,'fb5145','Fabric')
                 ball('Ojo',x+s*.69,1.76,z+.45,.38,.55,.39,ink,'Glass')
-    if i in (0,2):
+    if i==2:
         for x in (-1,1):
             a=x*(54 if not i else 24)
             for j in range(3):
@@ -467,6 +474,16 @@ for i,(_,X,Y,Z,_,_,accent,ground,material,_) in enumerate(ZONES):
     earth(i)
     if not i:
         hub()
+        for j in range(7):
+            x,z,h=-42+j*11,-59+(j%3)*6,36+sin(j)*5
+            for q in (-1,1):
+                line('Gaviota',(x,h,z),(x+q*2.7,h+1,z),.31,ivory,'Fabric')
+                line('Gaviota',(x+q*2.7,h+1,z),(x+q*4,h+.1,z+.9),.24,ink,'Fabric')
+        for j in (-1,1):
+            for k in range(4):
+                x=j*(36+10*k)
+                for y in [0,1,2]:
+                    ball('Brote',x+y*2,1+j*.25,51+k*4,2.4,2.6,2.4,[pink,gold,teal][y],'Grass')
         part('Pesca',-181,.46,0,33,1,12,wood,'WoodPlanks',solid=True)
         path((-178,0),(-50,0),22)
         chest(-150,26,1)

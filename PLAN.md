@@ -1,6 +1,6 @@
 # Isla Prisma · Plan de construcción del archipiélago
 
-17 de diciembre de 2026. Base revisada en orden histórico, main, sistema-detalle-v02, sistema-v03 y sistema-visual-v04 (7c20e23). Esta última rama ya tenía un primer rediseño. Se conserva su historial y se sustituye la generación lineal por un mapa de expediciones. El plan anterior se guarda en docs/plan-anterior.md.
+17 de diciembre de 2026. Base revisada en orden histórico, main, sistema-detalle-v02, sistema-v03 y sistema-visual-v04 (7c20e23). Esta última rama ya tenía un primer rediseño. Se conserva su historial y se sustituye la generación lineal por un mapa de expediciones. [Plan anterior](https://github.com/mariadalilasosabone-alt/isla-prisma-rescate/blob/7c20e231fc5cfc8cc4f04d1687faef696acfb872/PLAN.md).
 
 ## Meta y patrón
 
@@ -24,7 +24,7 @@ En los primeros diez segundos, descubrir la gema ante el templo y cargarla. En l
 
 ## Investigación aplicada
 
-- [Retención](https://create.roblox.com/docs/production/analytics/retention). Acción inicial inmediata, primer retorno corto, nueva meta visible. La investigación previa de géneros está en docs/investigacion.md. Sus cifras históricas no se usan como predicción.
+- [Retención](https://create.roblox.com/docs/production/analytics/retention). Acción inicial inmediata, primer retorno corto, nueva meta visible. La investigación previa de géneros está en [el estudio histórico](https://github.com/mariadalilasosabone-alt/isla-prisma-rescate/blob/7c20e231fc5cfc8cc4f04d1687faef696acfb872/docs/investigacion.md). Sus cifras históricas no se usan como predicción.
 - [Streaming](https://create.roblox.com/docs/workspace/streaming). Configurar en el lugar, preparar el destino antes de mover el avatar y tolerar piezas ausentes en cliente.
 - [Interacción con el servidor](https://create.roblox.com/docs/scripting/security/client-server-boundary). Verificar también distancias y tiempos de prompts y clics.
 - [Persistencia](https://create.roblox.com/docs/cloud-services/data-stores/best-practices). Actualizaciones condicionales y precauciones ante escrituras concurrentes.

@@ -216,8 +216,8 @@ local function restaurar(i,obj)
         local k=if i==0 then .7+.3*get("Progreso",0) else math.min(1,get("Luz"..i,0)/20)
         local col=originals[obj] or obj.Color
         originals[obj]=col
-        local _,s,v=col:ToHSV()
-        obj.Color=Color3.fromHSV(select(1,col:ToHSV()),s*(.31+.69*k),v*(.68+.32*k))
+        local hue,s,v=col:ToHSV()
+        obj.Color=Color3.fromHSV(hue,s*(.31+.69*k),v*(.68+.32*k))
         if n=="Brote" then obj.LocalTransparencyModifier=1-k end
     end
 end
@@ -308,6 +308,13 @@ Run.RenderStepped:Connect(function(dt)
                 local m=folder:FindFirstChild(name)
                 if m and m:IsA("Model") and m:FindFirstChild("Corazón") then
                     local cor=m:FindFirstChild("Corazón")
+                    if i==0 and j==1 and count.Value>0 then
+                        for _,p in m:GetDescendants() do
+                            if p:IsA("BasePart") then p.LocalTransparencyModifier=1
+                            elseif p:IsA("BillboardGui") or p:IsA("PointLight") or p:IsA("ParticleEmitter") then p.Enabled=false end
+                        end
+                        continue
+                    end
                     if (cor.Position-pos).Magnitude<140 and #m:GetChildren()>=9 then
                         if not bases[m] then bases[m]=m:GetPivot() end
                         brillos(cor)
